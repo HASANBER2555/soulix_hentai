@@ -1,0 +1,16 @@
+{
+  "name": "anime-manga-platform",
+  "version": "1.0.0",
+  "description": "منصة الأنمي والمانجا مع لوحة إدارة، رفع ملفات، وإشعارات دسكورد",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "multer": "^1.4.5-lts.1"
+  }
+}

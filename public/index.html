@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الأنمي والمانجا</title>
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --surface: #141824;
+      --surface-2: #1c2233;
+      --border: #2a3248;
+      --text: #f3f6fc;
+      --muted: #9aa6bf;
+      --accent: #ff6b00;
+      --accent-hover: #ff8226;
+      --discord: #5865f2;
+      --discord-hover: #4752c4;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea, a {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a { text-decoration: none; }
+
+    button, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      transition: 0.18s ease;
+    }
+
+    button:hover, .btn-link:hover { filter: brightness(1.08); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-discord {
+      background: var(--discord);
+      color: #fff;
+    }
+    .btn-discord:hover { background: var(--discord-hover); }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea { min-height: 95px; resize: vertical; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(12, 14, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #ff9e44);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .role-tag {
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .role-owner { background: rgba(255, 107, 0, 0.2); color: #ff9c52; border: 1px solid rgba(255, 107, 0, 0.45); }
+    .role-publisher { background: rgba(37, 99, 235, 0.2); color: #7db2ff; border: 1px solid rgba(37, 99, 235, 0.45); }
+    .role-user { background: rgba(154, 166, 191, 0.16); color: var(--muted); border: 1px solid var(--border); }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+    }
+
+    .hero-banner {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #1b2236, #111521);
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-banner.has-bg {
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-banner.has-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12, 14, 20, 0.88), rgba(12, 14, 20, 0.65));
+    }
+
+    .hero-content, .hero-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .stat-box {
+      background: rgba(20, 24, 36, 0.88);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .search-box {
+      min-width: 240px;
+      max-width: 340px;
+      flex: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 107, 0, 0.55);
+    }
+
+    .cover-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--surface-2);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .type-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(12, 14, 20, 0.85);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .like-btn {
+      padding: 5px 11px;
+      font-size: 0.84rem;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .like-btn.liked {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fecaca;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .upload-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .seq-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: flex-start;
+    }
+
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .seq-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .seq-item-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .seq-thumb {
+      width: 44px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .seq-url {
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .seq-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .seq-btns button {
+      padding: 5px 9px;
+      font-size: 0.8rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      background: var(--surface-2);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .detail-box {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .detail-box { grid-template-columns: 1fr; }
+    }
+
+    .detail-cover {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      max-height: 340px;
+    }
+
+    .ep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ep-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ep-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reader-box {
+      margin-top: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .reader-box video {
+      width: 100%;
+      max-height: 520px;
+      border-radius: 10px;
+      background: #000;
+    }
+
+    .manga-pages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .manga-pages img {
+      max-width: 100%;
+      width: 780px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 80;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      display: none;
+    }
+    .toast.show { display: block; }
+    .toast.error { border-color: var(--danger); color: #ff9b9b; }
+    .toast.success { border-color: var(--success); color: #86efac; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .upload-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(8, 10, 16, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .upload-overlay.open {
+      display: flex;
+    }
+
+    .upload-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .upload-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .upload-spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 107, 0, 0.25);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #ff9e44);
+      border-radius: 999px;
+      transition: width 0.15s ease;
+    }
+
+    .upload-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .upload-eta {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      text-align: center;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="switchView('home')">
+        <div id="headerLogoBox"></div>
+        <span id="headerSiteName">منصة الأنمي والمانجا</span>
+      </div>
+
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+  </header>
+
+  <main class="container" id="appMain"></main>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="panel-header">
+        <h3 id="authModalTitle">تسجيل الدخول</h3>
+        <button class="btn-outline" onclick="closeAuthModal()">إغلاق</button>
+      </div>
+
+      <div class="tabs" style="margin-bottom:14px;">
+        <button class="tab-btn active" id="tabLoginMode" onclick="setAuthMode('login')">دخول</button>
+        <button class="tab-btn" id="tabRegisterMode" onclick="setAuthMode('register')">حساب جديد</button>
+      </div>
+
+      <form id="authForm" onsubmit="submitAuthForm(event)">
+        <div class="field">
+          <label>اسم المستخدم</label>
+          <input type="text" id="authUsername" required placeholder="مثال: swar أو اسمك" />
+        </div>
+        <div class="field">
+          <label>كلمة المرور</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;" id="authSubmitBtn">تسجيل الدخول</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="roleModal">
+    <div class="modal">
+      <div class="panel-header">
+        <h3>تحديد رتبة الحساب</h3>
+        <button class="btn-outline" onclick="closeRoleModal()">إغلاق</button>
+      </div>
+      <p style="margin-bottom:14px; color:var(--muted);" id="roleTargetLabel"></p>
+      <div style="display:grid; gap:10px;">
+        <button class="btn-primary" onclick="applyUserRole('publisher')">ناشر</button>
+        <button class="btn-outline" onclick="applyUserRole('user')">عادي</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="upload-overlay" id="uploadOverlay">
+    <div class="upload-card">
+      <div class="upload-card-head">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="upload-spinner"></div>
+          <strong id="uploadOverlayTitle">جاري رفع الملف...</strong>
+        </div>
+        <strong id="uploadPercentText" style="color:var(--accent);">0%</strong>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="uploadProgressFill"></div>
+      </div>
+
+      <div class="upload-stats">
+        <span id="uploadBytesText">0 MB / 0 MB</span>
+        <span id="uploadSpeedText">السرعة: --</span>
+      </div>
+
+      <div class="upload-eta" id="uploadEtaText">جاري حساب الوقت المتبقي للرفع...</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const STORAGE_TOKEN_KEY = 'anime_manga_auth_token';
+    const DEFAULT_DISCORD_INVITE = 'https://discord.gg/sEnysNsNfp';
+    const DEFAULT_WORK_TYPES = [
+      { id: 'anime', name: 'أنمي', mediaMode: 'video', unitLabel: 'حلقة', isDefault: true },
+      { id: 'manga', name: 'مانجا', mediaMode: 'pages', unitLabel: 'فصل', isDefault: true }
+    ];
+
+    const state = {
+      view: 'home',
+      studioTab: 'works',
+      authMode: 'login',
+      token: localStorage.getItem(STORAGE_TOKEN_KEY) || '',
+      currentUser: null,
+      settings: {
+        siteName: 'منصة الأنمي والمانجا',
+        logoUrl: '',
+        bannerUrl: '',
+        discordInviteUrl: DEFAULT_DISCORD_INVITE,
+        visitors: 0,
+        webhookConfigured: false
+      },
+      workTypes: [...DEFAULT_WORK_TYPES],
+      works: [],
+      usersList: [],
+      filterType: 'all',
+      searchQuery: '',
+      selectedWorkId: null,
+      activeEpisode: null,
+      editingWorkId: null,
+      selectedStudioWorkId: '',
+      editingEpisodeId: null,
+      orderedPagesDraft: [],
+      roleModalUser: null,
+      likedWorkIds: JSON.parse(localStorage.getItem('liked_works_v1') || '[]'),
+      likedEpisodeIds: JSON.parse(localStorage.getItem('liked_episodes_v1') || '[]')
+    };
+
+    function getWorkTypeInfo(typeId) {
+      const found = (state.workTypes || []).find(t => t.id === typeId);
+      if (found) return found;
+      if (typeId === 'anime') {
+        return { id: 'anime', name: 'أنمي', mediaMode: 'video', unitLabel: 'حلقة', isDefault: true };
+      }
+      if (typeId === 'manga') {
+        return { id: 'manga', name: 'مانجا', mediaMode: 'pages', unitLabel: 'فصل', isDefault: true };
+      }
+      return {
+        id: typeId || 'other',
+        name: typeId || 'عمل',
+        mediaMode: 'pages',
+        unitLabel: 'فصل',
+        isDefault: false
+      };
+    }
+
+    function getDiscordInviteUrl() {
+      const raw = state.settings.discordInviteUrl;
+      if (raw === undefined || raw === null) return DEFAULT_DISCORD_INVITE;
+      const trimmed = String(raw).trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return `https://${trimmed.replace(/^\/+/, '')}`;
+    }
+
+    function renderDiscordButton(label = 'سيرفر الدسكورد') {
+      const url = getDiscordInviteUrl();
+      if (!url) return '';
+      return `
+        <a class="btn-link btn-discord" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">
+          <span>💬</span>
+          <span>${escapeHtml(label)}</span>
+        </a>
+      `;
+    }
+
+    function showToast(msg, type = '') {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.className = `toast show ${type}`.trim();
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        box.className = 'toast';
+      }, 3400);
+    }
+
+    function formatFileSize(bytes) {
+      const b = Number(bytes || 0);
+      if (b < 1024) return `${b} B`;
+      if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+      if (b < 1024 * 1024 * 1024) return `${(b / (1024 * 1024)).toFixed(1)} MB`;
+      return `${(b / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+    }
+
+    function formatRemainingSeconds(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return 'جاري الحساب...';
+      const sec = Math.ceil(seconds);
+      if (sec <= 1) return 'ثانية واحدة تقريباً';
+      if (sec < 60) return `${sec} ثانية`;
+      const mins = Math.floor(sec / 60);
+      const remSec = sec % 60;
+      if (mins < 60) {
+        return remSec > 0 ? `${mins} دقيقة و ${remSec} ثانية` : `${mins} دقيقة`;
+      }
+      const hours = Math.floor(mins / 60);
+      const remMins = mins % 60;
+      return remMins > 0 ? `${hours} ساعة و ${remMins} دقيقة` : `${hours} ساعة`;
+    }
+
+    function openUploadProgress(titleText, totalBytes = 0) {
+      const overlay = document.getElementById('uploadOverlay');
+      document.getElementById('uploadOverlayTitle').textContent = titleText || 'جاري رفع الملف...';
+      document.getElementById('uploadPercentText').textContent = '0%';
+      document.getElementById('uploadProgressFill').style.width = '0%';
+      document.getElementById('uploadBytesText').textContent = totalBytes
+        ? `0 MB / ${formatFileSize(totalBytes)}`
+        : 'جاري التحضير...';
+      document.getElementById('uploadSpeedText').textContent = 'السرعة: --';
+      document.getElementById('uploadEtaText').textContent = 'جاري حساب الوقت المتبقي للرفع...';
+      overlay.classList.add('open');
+    }
+
+    function updateUploadProgress(loaded, total, startedAtMs) {
+      const safeTotal = total > 0 ? total : loaded;
+      const pct = safeTotal > 0 ? Math.min(100, Math.round((loaded / safeTotal) * 100)) : 0;
+      document.getElementById('uploadPercentText').textContent = `${pct}%`;
+      document.getElementById('uploadProgressFill').style.width = `${pct}%`;
+      document.getElementById('uploadBytesText').textContent = `${formatFileSize(loaded)} / ${formatFileSize(safeTotal)}`;
+
+      const elapsedSec = Math.max(0.2, (Date.now() - startedAtMs) / 1000);
+      const bytesPerSec = loaded / elapsedSec;
+      document.getElementById('uploadSpeedText').textContent = bytesPerSec > 0
+        ? `السرعة: ${formatFileSize(bytesPerSec)}/ث`
+        : 'السرعة: --';
+
+      if (pct >= 100) {
+        document.getElementById('uploadEtaText').textContent = 'تم رفع الملف 100% — جاري الحفظ والمعالجة على السيرفر...';
+      } else if (bytesPerSec > 0 && safeTotal > loaded) {
+        const remainingSec = (safeTotal - loaded) / bytesPerSec;
+        document.getElementById('uploadEtaText').textContent = `باقي تقريباً: ${formatRemainingSeconds(remainingSec)}`;
+      }
+    }
+
+    function closeUploadProgress() {
+      document.getElementById('uploadOverlay').classList.remove('open');
+    }
+
+    function uploadFormDataWithProgress(url, formData, titleText, totalBytes = 0) {
+      openUploadProgress(titleText, totalBytes);
+      const startedAt = Date.now();
+
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', url, true);
+        if (state.token) {
+          xhr.setRequestHeader('Authorization', `Bearer ${state.token}`);
+        }
+
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable) {
+            updateUploadProgress(event.loaded, event.total, startedAt);
+          } else if (totalBytes > 0) {
+            updateUploadProgress(event.loaded, totalBytes, startedAt);
+          }
+        };
+
+        xhr.onload = () => {
+          let data = {};
+          try {
+            data = JSON.parse(xhr.responseText || '{}');
+          } catch (_) {}
+
+          closeUploadProgress();
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve(data);
+          } else {
+            reject(new Error(data.error || `فشل الرفع (رمز الخطأ: ${xhr.status})`));
+          }
+        };
+
+        xhr.onerror = () => {
+          closeUploadProgress();
+          reject(new Error('انقطع الاتصال بالخادم أثناء الرفع، حاول مرة أخرى'));
+        };
+
+        xhr.ontimeout = () => {
+          closeUploadProgress();
+          reject(new Error('انتهت مهلة الرفع بسبب بطء الاتصال أو كبر حجم الملف'));
+        };
+
+        xhr.send(formData);
+      });
+    }
+
+    function authHeaders(extra = {}) {
+      const headers = { ...extra };
+      if (state.token) {
+        headers['Authorization'] = `Bearer ${state.token}`;
+      }
+      return headers;
+    }
+
+    async function apiFetch(url, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        headers: authHeaders(options.headers || {})
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || 'حدث خطأ أثناء الاتصال بالخادم');
+      }
+      return data;
+    }
+
+    function roleLabel(role) {
+      if (role === 'owner') return 'أونر';
+      if (role === 'publisher') return 'ناشر';
+      return 'عادي';
+    }
+
+    function roleBadgeClass(role) {
+      if (role === 'owner') return 'role-owner';
+      if (role === 'publisher') return 'role-publisher';
+      return 'role-user';
+    }
+
+    function isOwner() {
+      return state.currentUser && state.currentUser.role === 'owner';
+    }
+
+    function isPublisher() {
+      return state.currentUser && state.currentUser.role === 'publisher';
+    }
+
+    function isStaff() {
+      return isOwner() || isPublisher();
+    }
+
+    function canManageWork(work) {
+      if (!work || !state.currentUser) return false;
+      if (isOwner()) return true;
+      if (isPublisher()) {
+        return String(work.ownerId) === String(state.currentUser.id) ||
+          String(work.ownerName || '').toLowerCase() === String(state.currentUser.username || '').toLowerCase();
+      }
+      return false;
+    }
+
+    function getManagedWorks() {
+      if (isOwner()) return state.works;
+      if (isPublisher()) return state.works.filter(w => canManageWork(w));
+      return [];
+    }
+
+    function openAuthModal(mode = 'login') {
+      setAuthMode(mode);
+      document.getElementById('authModal').classList.add('open');
+      setTimeout(() => document.getElementById('authUsername').focus(), 50);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('open');
+      document.getElementById('authForm').reset();
+    }
+
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      const isLogin = mode === 'login';
+      document.getElementById('authModalTitle').textContent = isLogin ? 'تسجيل الدخول' : 'إنشاء حساب جديد';
+      document.getElementById('authSubmitBtn').textContent = isLogin ? 'تسجيل الدخول' : 'إنشاء الحساب';
+      document.getElementById('tabLoginMode').classList.toggle('active', isLogin);
+      document.getElementById('tabRegisterMode').classList.toggle('active', !isLogin);
+    }
+
+    async function submitAuthForm(e) {
+      e.preventDefault();
+      const username = document.getElementById('authUsername').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const endpoint = state.authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
+
+      try {
+        const data = await apiFetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        state.token = data.token;
+        localStorage.setItem(STORAGE_TOKEN_KEY, data.token);
+        state.currentUser = data.user;
+        closeAuthModal();
+        renderHeader();
+        await loadStateFromServer();
+        if (isStaff()) {
+          switchView('studio');
+        } else {
+          render();
+        }
+        showToast(`مرحباً ${data.user.username} (${roleLabel(data.user.role)})`, 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function logoutUser() {
+      try {
+        await apiFetch('/api/auth/logout', { method: 'POST' });
+      } catch (_) {}
+      state.token = '';
+      state.currentUser = null;
+      state.usersList = [];
+      state.editingEpisodeId = null;
+      state.orderedPagesDraft = [];
+      localStorage.removeItem(STORAGE_TOKEN_KEY);
+      if (state.view === 'studio') state.view = 'home';
+      renderHeader();
+      render();
+      showToast('تم تسجيل الخروج');
+    }
+
+    function renderHeader() {
+      const siteName = state.settings.siteName || 'منصة الأنمي والمانجا';
+      document.title = siteName;
+      document.getElementById('headerSiteName').textContent = siteName;
+
+      const logoBox = document.getElementById('headerLogoBox');
+      if (state.settings.logoUrl) {
+        logoBox.innerHTML = `<img src="${escapeAttr(state.settings.logoUrl)}" alt="${escapeAttr(siteName)}" />`;
+      } else {
+        logoBox.innerHTML = `<div class="brand-badge">${escapeHtml(siteName.slice(0, 1))}</div>`;
+      }
+
+      const actions = document.getElementById('headerActions');
+      const discordBtn = renderDiscordButton('سيرفر الدسكورد');
+
+      if (!state.currentUser) {
+        actions.innerHTML = `
+          ${discordBtn}
+          <button class="btn-outline" onclick="openAuthModal('login')">تسجيل الدخول</button>
+          <button class="btn-primary" onclick="openAuthModal('register')">حساب جديد</button>
+        `;
+        return;
+      }
+
+      let panelButton = '';
+      if (isOwner()) {
+        panelButton = `<button class="btn-primary" onclick="switchView('studio')">لوحة الأونر</button>`;
+      } else if (isPublisher()) {
+        panelButton = `<button class="btn-primary" onclick="switchView('studio')">لوحة الناشرين</button>`;
+      }
+
+      actions.innerHTML = `
+        ${discordBtn}
+        <span class="user-pill">
+          <span>${escapeHtml(state.currentUser.username)}</span>
+          <span class="role-tag ${roleBadgeClass(state.currentUser.role)}">${roleLabel(state.currentUser.role)}</span>
+        </span>
+        ${panelButton}
+        <button class="btn-outline" onclick="logoutUser()">خروج</button>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    async function loadStateFromServer() {
+      const data = await apiFetch('/api/state');
+      state.settings = { ...state.settings, ...(data.settings || {}) };
+      if (state.settings.discordInviteUrl === undefined) {
+        state.settings.discordInviteUrl = DEFAULT_DISCORD_INVITE;
+      }
+      state.workTypes = Array.isArray(data.workTypes) && data.workTypes.length
+        ? data.workTypes
+        : [...DEFAULT_WORK_TYPES];
+      if (state.filterType !== 'all' && !state.workTypes.some(t => t.id === state.filterType)) {
+        state.filterType = 'all';
+      }
+      state.currentUser = data.currentUser || null;
+      state.works = Array.isArray(data.works) ? data.works : [];
+    }
+
+    async function recordVisitOnce() {
+      if (sessionStorage.getItem('visited_counted_v1')) return;
+      sessionStorage.setItem('visited_counted_v1', '1');
+      try {
+        const data = await apiFetch('/api/visit', { method: 'POST' });
+        if (typeof data.visitors === 'number') {
+          state.settings.visitors = data.visitors;
+        }
+      } catch (_) {}
+    }
+
+    function switchView(nextView) {
+      if (nextView === 'studio') {
+        if (!isStaff()) {
+          openAuthModal('login');
+          return;
+        }
+        const managed = getManagedWorks();
+        if (!managed.some(w => w.id === state.selectedStudioWorkId)) {
+          state.selectedStudioWorkId = managed[0]?.id || '';
+          state.editingEpisodeId = null;
+          state.orderedPagesDraft = [];
+        }
+        if (!isOwner() && ['types', 'users', 'settings'].includes(state.studioTab)) {
+          state.studioTab = 'works';
+        }
+        if (isOwner() && state.studioTab === 'users') {
+          loadUsersForOwner();
+        }
+      }
+      state.view = nextView;
+      if (nextView !== 'detail') {
+        state.activeEpisode = null;
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      renderHeader();
+      const main = document.getElementById('appMain');
+      if (state.view === 'detail') {
+        main.innerHTML = renderDetailView();
+      } else if (state.view === 'studio' && isStaff()) {
+        main.innerHTML = renderStudioView();
+      } else {
+        main.innerHTML = renderHomeView();
+      }
+    }
+
+    function renderHomeView() {
+      const statsHtml = state.workTypes.map(t => {
+        const count = state.works.filter(w => w.type === t.id).length;
+        return `<div class="stat-box">${escapeHtml(t.name)}: <strong>${count}</strong></div>`;
+      }).join('') + `<div class="stat-box">👥 الزوار: <strong>${Number(state.settings.visitors || 0)}</strong></div>`;
+
+      const hasBanner = Boolean(state.settings.bannerUrl);
+      const bannerStyle = hasBanner
+        ? `style="background-image:url('${escapeAttr(state.settings.bannerUrl)}')"`
+        : '';
+
+      const filterButtonsHtml = [
+        `<button class="tab-btn ${state.filterType === 'all' ? 'active' : ''}" onclick="setTypeFilter('all')">الكل</button>`,
+        ...state.workTypes.map(t =>
+          `<button class="tab-btn ${state.filterType === t.id ? 'active' : ''}" onclick="setTypeFilter('${escapeAttr(t.id)}')">${escapeHtml(t.name)}</button>`
+        )
+      ].join('');
+
+      const filtered = state.works.filter(w => {
+        const matchType = state.filterType === 'all' || w.type === state.filterType;
+        const q = state.searchQuery.trim().toLowerCase();
+        const matchQuery = !q ||
+          String(w.title || '').toLowerCase().includes(q) ||
+          String(w.genres || '').toLowerCase().includes(q);
+        return matchType && matchQuery;
+      });
+
+      const cardsHtml = filtered.length
+        ? filtered.map(w => {
+            const liked = state.likedWorkIds.includes(w.id);
+            const tInfo = getWorkTypeInfo(w.type);
+            const epCount = (w.episodes || []).length;
+            return `
+              <div class="card">
+                <div class="cover-wrap" onclick="openWorkDetail('${escapeAttr(w.id)}')">
+                  ${w.coverUrl
+                    ? `<img src="${escapeAttr(w.coverUrl)}" alt="${escapeAttr(w.title)}" />`
+                    : `<div class="cover-placeholder">بدون غلاف</div>`
+                  }
+                  <span class="type-chip">${escapeHtml(tInfo.name)}</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-title" onclick="openWorkDetail('${escapeAttr(w.id)}')">${escapeHtml(w.title)}</div>
+                  <div class="card-meta">${escapeHtml(w.genres || 'تصنيفات متنوعة')} • ${epCount} ${escapeHtml(tInfo.unitLabel)}</div>
+                  <div class="card-footer">
+                    <span>👁️ ${Number(w.views || 0)}</span>
+                    <button class="like-btn ${liked ? 'liked' : ''}" onclick="toggleWorkLike('${escapeAttr(w.id)}')">
+                      ${liked ? '❤️' : '🤍'} ${Number(w.likes || 0)}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<div class="empty-state" style="grid-column:1/-1;">لا توجد أعمال مطابقة للبحث أو الفلتر الحالي.</div>`;
+
+      return `
+        <section class="hero-banner ${hasBanner ? 'has-bg' : ''}" ${bannerStyle}>
+          <div class="hero-content">
+            <div>
+              <h1 style="font-size:1.5rem; font-weight:800;">${escapeHtml(state.settings.siteName || 'منصة الأنمي والمانجا')}</h1>
+              <p style="color:var(--muted); margin-top:4px;">تابع أحدث الحلقات والفصول المضافة في مكان واحد</p>
+            </div>
+            <div class="stats-row">${statsHtml}</div>
+          </div>
+          <div class="hero-actions">
+            ${renderDiscordButton('انضم إلى سيرفر الدسكورد')}
+          </div>
+        </section>
+
+        <div class="toolbar">
+          <div class="filters">${filterButtonsHtml}</div>
+          <div class="search-box">
+            <input type="search" value="${escapeAttr(state.searchQuery)}" oninput="setSearchQuery(this.value)" placeholder="ابحث بالاسم أو التصنيف..." />
+          </div>
+        </div>
+
+        <div class="grid">${cardsHtml}</div>
+      `;
+    }
+
+    function setTypeFilter(type) {
+      state.filterType = type;
+      render();
+    }
+
+    function setSearchQuery(q) {
+      state.searchQuery = q;
+      render();
+    }
+
+    async function toggleWorkLike(workId) {
+      const idx = state.likedWorkIds.indexOf(workId);
+      const liked = idx === -1;
+      if (liked) state.likedWorkIds.push(workId);
+      else state.likedWorkIds.splice(idx, 1);
+      localStorage.setItem('liked_works_v1', JSON.stringify(state.likedWorkIds));
+
+      try {
+        const data = await apiFetch(`/api/works/${encodeURIComponent(workId)}/like`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ liked })
+        });
+        const target = state.works.find(w => w.id === workId);
+        if (target && typeof data.likes === 'number') target.likes = data.likes;
+        render();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    function getEpisodeLikeKey(workId, epId) {
+      return `${workId}:${epId}`;
+    }
+
+    function renderEpisodeLikeButton(workId, ep) {
+      const key = getEpisodeLikeKey(workId, ep.id);
+      const liked = state.likedEpisodeIds.includes(key);
+      const likesCount = Number(ep.likes || 0);
+      return `
+        <button type="button" class="like-btn ${liked ? 'liked' : ''}" onclick="toggleEpisodeLike('${escapeAttr(workId)}', '${escapeAttr(ep.id)}')">
+          ${liked ? '❤️' : '🤍'} <span>${likesCount}</span>
+        </button>
+      `;
+    }
+
+    async function toggleEpisodeLike(workId, epId) {
+      const work = state.works.find(w => w.id === workId);
+      const ep = work?.episodes?.find(e => e.id === epId);
+      if (!work || !ep) return;
+
+      const key = getEpisodeLikeKey(workId, epId);
+      const idx = state.likedEpisodeIds.indexOf(key);
+      const liked = idx === -1;
+      if (liked) state.likedEpisodeIds.push(key);
+      else state.likedEpisodeIds.splice(idx, 1);
+      localStorage.setItem('liked_episodes_v1', JSON.stringify(state.likedEpisodeIds));
+
+      try {
+        const data = await apiFetch(`/api/works/${encodeURIComponent(workId)}/episodes/${encodeURIComponent(epId)}/like`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ liked })
+        });
+        if (typeof data.episodeLikes === 'number') {
+          ep.likes = data.episodeLikes;
+        }
+        render();
+        showToast(liked ? 'تم تسجيل إعجابك' : 'تم إلغاء الإعجاب', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    function openWorkDetail(workId) {
+      state.selectedWorkId = workId;
+      state.activeEpisode = null;
+      state.view = 'detail';
+      render();
+    }
+
+    function renderDetailView() {
+      const work = state.works.find(w => w.id === state.selectedWorkId);
+      if (!work) {
+        return `<div class="empty-state">العمل غير متوفر. <button class="btn-primary" onclick="switchView('home')">العودة للرئيسية</button></div>`;
+      }
+
+      const tInfo = getWorkTypeInfo(work.type);
+      const isVideo = tInfo.mediaMode === 'video';
+      const unitText = tInfo.unitLabel || (isVideo ? 'حلقة' : 'فصل');
+      const episodes = Array.isArray(work.episodes) ? work.episodes : [];
+
+      const epHtml = episodes.length
+        ? episodes.map(ep => `
+            <div class="ep-item">
+              <div>
+                <strong>${escapeHtml(unitText)} ${escapeHtml(ep.order || '')}: ${escapeHtml(ep.title || `${unitText} ${ep.order || ''}`)}</strong>
+                <div class="card-meta">👁️ ${Number(ep.views || 0)} مشاهدة • ❤️ ${Number(ep.likes || 0)} إعجاب</div>
+              </div>
+              <div class="ep-actions">
+                ${renderEpisodeLikeButton(work.id, ep)}
+                <button class="btn-primary" onclick="openEpisode('${escapeAttr(work.id)}', '${escapeAttr(ep.id)}')">
+                  ${isVideo ? 'مشاهدة ال' + escapeHtml(unitText) : 'قراءة ال' + escapeHtml(unitText)}
+                </button>
+              </div>
+            </div>
+          `).join('')
+        : `<div class="card-meta" style="margin-top:10px;">لا توجد ${escapeHtml(unitText)}ات مضافة بعد.</div>`;
+
+      let readerHtml = '';
+      if (state.activeEpisode) {
+        const ep = state.activeEpisode;
+        const epHeading = escapeHtml(ep.title || `${unitText} ${ep.order || ''}`);
+        if (!isVideo) {
+          const pages = Array.isArray(ep.pages) ? ep.pages : [];
+          readerHtml = `
+            <div class="reader-box">
+              <div class="panel-header">
+                <h4>${epHeading}</h4>
+                <div class="ep-actions">
+                  ${renderEpisodeLikeButton(work.id, ep)}
+                  <button class="btn-outline" onclick="closeReader()">إغلاق القارئ</button>
+                </div>
+              </div>
+              <div class="manga-pages">
+                ${pages.length
+                  ? pages.map(url => `<img src="${escapeAttr(url)}" alt="صفحة" loading="lazy" />`).join('')
+                  : `<p class="card-meta">لا توجد صفحات مرفوعة لهذا القسم.</p>`
+                }
+              </div>
+            </div>
+          `;
+        } else {
+          readerHtml = `
+            <div class="reader-box">
+              <div class="panel-header">
+                <h4>${epHeading}</h4>
+                <div class="ep-actions">
+                  ${renderEpisodeLikeButton(work.id, ep)}
+                  <button class="btn-outline" onclick="closeReader()">إغلاق المشغل</button>
+                </div>
+              </div>
+              ${ep.videoUrl
+                ? `<video src="${escapeAttr(ep.videoUrl)}" controls autoplay playsinline></video>`
+                : `<p class="card-meta">لا يوجد رابط فيديو متاح.</p>`
+              }
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div style="margin-bottom:14px;">
+          <button class="btn-outline" onclick="switchView('home')">← العودة إلى الرئيسية</button>
+        </div>
+        <div class="panel">
+          <div class="detail-box">
+            <div>
+              ${work.coverUrl
+                ? `<img src="${escapeAttr(work.coverUrl)}" alt="${escapeAttr(work.title)}" class="detail-cover" />`
+                : `<div class="cover-placeholder" style="height:300px; border-radius:12px; border:1px solid var(--border);">بدون غلاف</div>`
+              }
+            </div>
+            <div>
+              <span class="type-chip" style="position:static; display:inline-block; margin-bottom:8px;">${escapeHtml(tInfo.name)}</span>
+              <h2 style="font-size:1.5rem; margin-bottom:8px;">${escapeHtml(work.title)}</h2>
+              <div class="card-meta" style="margin-bottom:12px;">
+                التصنيفات: <strong>${escapeHtml(work.genres || 'غير محدد')}</strong> •
+                الحالة: <strong>${escapeHtml(work.status || 'مستمر')}</strong> •
+                بواسطة: <strong>${escapeHtml(work.ownerName || 'الإدارة')}</strong>
+              </div>
+              <p style="color:var(--text); margin-bottom:16px;">${escapeHtml(work.story || 'لا توجد نبذة متاحة.')}</p>
+              <div class="stats-row">
+                <div class="stat-box">👁️ المشاهدات: <strong>${Number(work.views || 0)}</strong></div>
+                <div class="stat-box">❤️ الإعجابات: <strong>${Number(work.likes || 0)}</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:22px;">قائمة ال${escapeHtml(unitText)}ات</h3>
+          <div class="ep-list">${epHtml}</div>
+          ${readerHtml}
+        </div>
+      `;
+    }
+
+    async function openEpisode(workId, epId) {
+      const work = state.works.find(w => w.id === workId);
+      const ep = work?.episodes?.find(e => e.id === epId);
+      if (!work || !ep) return;
+
+      state.activeEpisode = ep;
+      render();
+
+      try {
+        const res = await apiFetch(`/api/works/${encodeURIComponent(workId)}/episodes/${encodeURIComponent(epId)}/view`, {
+          method: 'POST'
+        });
+        ep.views = res.episodeViews;
+        work.views = res.views;
+      } catch (_) {}
+    }
+
+    function closeReader() {
+      state.activeEpisode = null;
+      render();
+    }
+
+    function renderStudioView() {
+      const panelTitle = isOwner() ? 'لوحة الأونر' : 'لوحة الناشرين';
+      const managedWorks = getManagedWorks();
+      const editingWork = state.editingWorkId
+        ? managedWorks.find(w => w.id === state.editingWorkId) || null
+        : null;
+
+      const tabs = [
+        `<button class="tab-btn ${state.studioTab === 'works' ? 'active' : ''}" onclick="setStudioTab('works')">إدارة الأعمال</button>`,
+        `<button class="tab-btn ${state.studioTab === 'episodes' ? 'active' : ''}" onclick="setStudioTab('episodes')">إدارة الحلقات والفصول</button>`
+      ];
+
+      if (isOwner()) {
+        tabs.push(
+          `<button class="tab-btn ${state.studioTab === 'types' ? 'active' : ''}" onclick="setStudioTab('types')">إدارة الأنواع</button>`,
+          `<button class="tab-btn ${state.studioTab === 'users' ? 'active' : ''}" onclick="setStudioTab('users')">إدارة الحسابات</button>`,
+          `<button class="tab-btn ${state.studioTab === 'settings' ? 'active' : ''}" onclick="setStudioTab('settings')">إعدادات الموقع</button>`
+        );
+      }
+
+      let bodyHtml = '';
+      if (state.studioTab === 'works') {
+        bodyHtml = renderWorksManager(managedWorks, editingWork);
+      } else if (state.studioTab === 'episodes') {
+        bodyHtml = renderEpisodesManager(managedWorks);
+      } else if (state.studioTab === 'types' && isOwner()) {
+        bodyHtml = renderTypesManager();
+      } else if (state.studioTab === 'users' && isOwner()) {
+        bodyHtml = renderUsersManager();
+      } else if (state.studioTab === 'settings' && isOwner()) {
+        bodyHtml = renderSettingsManager();
+      }
+
+      return `
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>${panelTitle}</h2>
+              <p class="card-meta">
+                ${isOwner()
+                  ? 'تحكم كامل بالموقع، الأنواع، جميع الأعمال، الحلقات/الفصول، ورتب الحسابات.'
+                  : 'إضافة أعمالك الخاصة وإدارة حلقات أو فصول الأعمال التي أضفتها فقط.'
+                }
+              </p>
+            </div>
+            <button class="btn-outline" onclick="switchView('home')">عرض الموقع</button>
+          </div>
+
+          <div class="tabs">${tabs.join('')}</div>
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    function setStudioTab(tab) {
+      if (!isOwner() && ['types', 'users', 'settings'].includes(tab)) return;
+      state.studioTab = tab;
+      if (tab === 'users' && isOwner()) {
+        loadUsersForOwner();
+      }
+      render();
+    }
+
+    function renderTypesManager() {
+      const rows = state.workTypes.map(t => `
+        <tr>
+          <td><strong>${escapeHtml(t.name)}</strong></td>
+          <td><code>${escapeHtml(t.id)}</code></td>
+          <td>${t.mediaMode === 'video' ? 'مشاهدة فيديو' : 'قراءة صفحات'}</td>
+          <td>${escapeHtml(t.unitLabel || 'فصل')}</td>
+          <td>
+            ${t.isDefault
+              ? `<span class="card-meta">أساسي</span>`
+              : `<button class="btn-danger" onclick="deleteCustomType('${escapeAttr(t.id)}')">حذف</button>`
+            }
+          </td>
+        </tr>
+      `).join('');
+
+      return `
+        <form class="panel" style="background:var(--surface-2);" onsubmit="addCustomType(event)">
+          <h3 style="margin-bottom:12px;">إضافة نوع جديد (مثل: مانهوا، ويبتون، رواية)</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>اسم النوع (يظهر للزوار وفي الإيمبد)</label>
+              <input type="text" id="newTypeName" required placeholder="مثال: مانهوا" />
+            </div>
+            <div class="field">
+              <label>طريقة العرض</label>
+              <select id="newTypeMediaMode" onchange="syncUnitLabelSuggestion()">
+                <option value="pages">قراءة صفحات (مثل المانجا والمانهوا)</option>
+                <option value="video">مشاهدة فيديو (مثل الأنمي)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>مسمى الوحدة</label>
+              <input type="text" id="newTypeUnitLabel" value="فصل" placeholder="فصل أو حلقة" />
+            </div>
+            <div class="field">
+              <label>معرّف إنجليزي (اختياري)</label>
+              <input type="text" id="newTypeId" placeholder="مثال: manhwa" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">إضافة النوع</button>
+        </form>
+
+        <h3 style="margin-bottom:10px;">الأنواع المتاحة حالياً</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>المعرّف</th>
+                <th>طريقة العرض</th>
+                <th>الوحدة</th>
+                <th>تحكم</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function syncUnitLabelSuggestion() {
+      const mode = document.getElementById('newTypeMediaMode')?.value;
+      const unitInput = document.getElementById('newTypeUnitLabel');
+      if (!unitInput) return;
+      if (mode === 'video' && (!unitInput.value.trim() || unitInput.value.trim() === 'فصل')) {
+        unitInput.value = 'حلقة';
+      } else if (mode === 'pages' && (!unitInput.value.trim() || unitInput.value.trim() === 'حلقة')) {
+        unitInput.value = 'فصل';
+      }
+    }
+
+    async function addCustomType(e) {
+      e.preventDefault();
+      if (!isOwner()) return;
+
+      const name = document.getElementById('newTypeName').value.trim();
+      const mediaMode = document.getElementById('newTypeMediaMode').value;
+      const unitLabel = document.getElementById('newTypeUnitLabel').value.trim();
+      const id = document.getElementById('newTypeId').value.trim();
+
+      if (!name) return;
+
+      try {
+        const res = await apiFetch('/api/owner/types', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, mediaMode, unitLabel, id })
+        });
+        state.workTypes = res.workTypes || [...state.workTypes, res.type];
+        render();
+        showToast(`تمت إضافة النوع "${res.type.name}" بنجاح`, 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function deleteCustomType(typeId) {
+      if (!isOwner()) return;
+      const target = state.workTypes.find(t => t.id === typeId);
+      if (!target || target.isDefault) return;
+      if (!confirm(`هل تريد حذف النوع "${target.name}"؟`)) return;
+
+      try {
+        const res = await apiFetch(`/api/owner/types/${encodeURIComponent(typeId)}`, {
+          method: 'DELETE'
+        });
+        state.workTypes = res.workTypes || state.workTypes.filter(t => t.id !== typeId);
+        if (state.filterType === typeId) state.filterType = 'all';
+        render();
+        showToast('تم حذف النوع', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    function renderWorksManager(managedWorks, editingWork) {
+      const currentSelectedType = editingWork?.type || state.workTypes[0]?.id || 'anime';
+      const typeOptionsHtml = state.workTypes.map(t =>
+        `<option value="${escapeAttr(t.id)}" ${currentSelectedType === t.id ? 'selected' : ''}>${escapeHtml(t.name)}</option>`
+      ).join('');
+
+      const rowsHtml = managedWorks.length
+        ? managedWorks.map(w => {
+            const tInfo = getWorkTypeInfo(w.type);
+            return `
+              <tr>
+                <td><strong>${escapeHtml(w.title)}</strong></td>
+                <td>${escapeHtml(tInfo.name)}</td>
+                <td>${escapeHtml(w.genres || '-')}</td>
+                ${isOwner() ? `<td>${escapeHtml(w.ownerName || '-')}</td>` : ''}
+                <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn-outline" onclick="startEditWork('${escapeAttr(w.id)}')">تعديل</button>
+                  <button class="btn-danger" onclick="deleteWork('${escapeAttr(w.id)}')">حذف</button>
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="${isOwner() ? 5 : 4}" class="card-meta">لا توجد أعمال مضافة بعد.</td></tr>`;
+
+      return `
+        <form class="panel" style="background:var(--surface-2);" onsubmit="saveWorkForm(event)">
+          <h3 style="margin-bottom:14px;">${editingWork ? 'تعديل العمل' : 'إضافة عمل جديد'}</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>اسم العمل</label>
+              <input type="text" id="workTitle" required value="${escapeAttr(editingWork?.title || '')}" placeholder="مثال: Solo Leveling" />
+            </div>
+            <div class="field">
+              <label>النوع</label>
+              <select id="workType">${typeOptionsHtml}</select>
+            </div>
+            <div class="field">
+              <label>التصنيفات</label>
+              <input type="text" id="workGenres" value="${escapeAttr(editingWork?.genres || '')}" placeholder="أكشن، مغامرات، خيال" />
+            </div>
+            <div class="field">
+              <label>الحالة</label>
+              <input type="text" id="workStatus" value="${escapeAttr(editingWork?.status || 'مستمر')}" placeholder="مستمر / مكتمل" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>صورة الغلاف (رابط أو رفع ملف)</label>
+            <div class="upload-row">
+              <input type="text" id="workCoverUrl" value="${escapeAttr(editingWork?.coverUrl || '')}" placeholder="/uploads/... أو https://..." />
+              <input type="file" id="workCoverFile" accept="image/*" style="display:none;" onchange="uploadSingleFile(this, 'workCoverUrl', 'جاري رفع صورة الغلاف...')" />
+              <button type="button" class="btn-outline" onclick="document.getElementById('workCoverFile').click()">رفع صورة</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>النبذة / القصة</label>
+            <textarea id="workStory" placeholder="اكتب نبذة مختصرة عن العمل...">${escapeHtml(editingWork?.story || '')}</textarea>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn-primary">${editingWork ? 'حفظ التعديلات' : 'نشر العمل'}</button>
+            ${editingWork ? `<button type="button" class="btn-outline" onclick="cancelEditWork()">إلغاء التعديل</button>` : ''}
+          </div>
+        </form>
+
+        <h3 style="margin-bottom:10px;">قائمة الأعمال المتاحة لك</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>النوع</th>
+                <th>التصنيفات</th>
+                ${isOwner() ? '<th>الناشر</th>' : ''}
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function startEditWork(workId) {
+      const w = state.works.find(item => item.id === workId);
+      if (!w || !canManageWork(w)) {
+        showToast('لا يمكنك تعديل هذا العمل', 'error');
+        return;
+      }
+      state.editingWorkId = workId;
+      state.studioTab = 'works';
+      render();
+    }
+
+    function cancelEditWork() {
+      state.editingWorkId = null;
+      render();
+    }
+
+    async function saveWorkForm(e) {
+      e.preventDefault();
+      const title = document.getElementById('workTitle').value.trim();
+      const type = document.getElementById('workType').value;
+      const genres = document.getElementById('workGenres').value.trim();
+      const status = document.getElementById('workStatus').value.trim() || 'مستمر';
+      const coverUrl = document.getElementById('workCoverUrl').value.trim();
+      const story = document.getElementById('workStory').value.trim();
+
+      if (!title) return;
+
+      try {
+        if (state.editingWorkId) {
+          const existing = state.works.find(w => w.id === state.editingWorkId);
+          const updated = await apiFetch(`/api/works/${encodeURIComponent(state.editingWorkId)}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              work: {
+                title,
+                type,
+                genres,
+                status,
+                coverUrl,
+                story,
+                episodes: existing?.episodes || []
+              }
+            })
+          });
+          const idx = state.works.findIndex(w => w.id === state.editingWorkId);
+          if (idx !== -1) state.works[idx] = updated;
+          state.editingWorkId = null;
+          showToast('تم تحديث العمل بنجاح', 'success');
+        } else {
+          const newWork = {
+            id: `wrk_${Date.now()}_${Math.round(Math.random() * 1e6)}`,
+            title,
+            type,
+            genres,
+            status,
+            coverUrl,
+            story,
+            views: 0,
+            likes: 0,
+            episodes: []
+          };
+          const res = await apiFetch('/api/works', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ work: newWork })
+          });
+          state.works.unshift(res.work);
+          state.selectedStudioWorkId = res.work.id;
+          state.editingEpisodeId = null;
+          state.orderedPagesDraft = [];
+          showToast(
+            res.webhook?.sent ? 'تم نشر العمل وإرسال إيمبد دسكورد!' : 'تم نشر العمل بنجاح',
+            'success'
+          );
+        }
+        render();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function deleteWork(workId) {
+      const target = state.works.find(w => w.id === workId);
+      if (!target || !canManageWork(target)) {
+        showToast('لا يمكنك حذف هذا العمل', 'error');
+        return;
+      }
+      if (!confirm(`هل أنت متأكد من حذف "${target.title}"؟`)) return;
+
+      try {
+        await apiFetch(`/api/works/${encodeURIComponent(workId)}`, { method: 'DELETE' });
+        state.works = state.works.filter(w => w.id !== workId);
+        if (state.editingWorkId === workId) state.editingWorkId = null;
+        if (state.selectedStudioWorkId === workId) {
+          state.selectedStudioWorkId = getManagedWorks()[0]?.id || '';
+          state.editingEpisodeId = null;
+          state.orderedPagesDraft = [];
+        }
+        render();
+        showToast('تم حذف العمل', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    function renderOrderedPagesList() {
+      if (!state.orderedPagesDraft.length) return '';
+      const itemsHtml = state.orderedPagesDraft.map((url, idx) => `
+        <div class="seq-item">
+          <div class="seq-item-info">
+            <img src="${escapeAttr(url)}" alt="صورة ${idx + 1}" class="seq-thumb" />
+            <div>
+              <strong>صورة #${idx + 1}</strong>
+              <div class="seq-url">${escapeHtml(url)}</div>
+            </div>
+          </div>
+          <div class="seq-btns">
+            <button type="button" class="btn-outline" ${idx === 0 ? 'disabled' : ''} onclick="moveOrderedPage(${idx}, -1)">↑</button>
+            <button type="button" class="btn-outline" ${idx === state.orderedPagesDraft.length - 1 ? 'disabled' : ''} onclick="moveOrderedPage(${idx}, 1)">↓</button>
+            <button type="button" class="btn-danger" onclick="removeOrderedPage(${idx})">حذف</button>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="card-meta" style="margin-top:6px;">الصور المرتبة الحالية (${state.orderedPagesDraft.length}):</div>
+        <div class="seq-list">${itemsHtml}</div>
+      `;
+    }
+
+    function syncPagesTextareaFromDraft(textareaId = 'epPagesText') {
+      const ta = document.getElementById(textareaId);
+      if (ta) {
+        ta.value = state.orderedPagesDraft.join('\n');
+      }
+    }
+
+    function handlePagesTextareaInput(textareaId = 'epPagesText') {
+      const ta = document.getElementById(textareaId);
+      if (!ta) return;
+      state.orderedPagesDraft = ta.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const container = document.getElementById('orderedPagesContainer');
+      if (container) {
+        container.innerHTML = renderOrderedPagesList();
+      }
+    }
+
+    function moveOrderedPage(index, delta) {
+      const nextIndex = index + delta;
+      if (nextIndex < 0 || nextIndex >= state.orderedPagesDraft.length) return;
+      const copy = [...state.orderedPagesDraft];
+      const [moved] = copy.splice(index, 1);
+      copy.splice(nextIndex, 0, moved);
+      state.orderedPagesDraft = copy;
+      syncPagesTextareaFromDraft('epPagesText');
+      const container = document.getElementById('orderedPagesContainer');
+      if (container) container.innerHTML = renderOrderedPagesList();
+    }
+
+    function removeOrderedPage(index) {
+      state.orderedPagesDraft = state.orderedPagesDraft.filter((_, i) => i !== index);
+      syncPagesTextareaFromDraft('epPagesText');
+      const container = document.getElementById('orderedPagesContainer');
+      if (container) container.innerHTML = renderOrderedPagesList();
+    }
+
+    function startEditEpisode(workId, epId) {
+      const work = state.works.find(w => w.id === workId);
+      if (!work || !canManageWork(work)) {
+        showToast('لا يمكنك تعديل عناصر هذا العمل', 'error');
+        return;
+      }
+      const ep = (work.episodes || []).find(item => item.id === epId);
+      if (!ep) return;
+
+      state.selectedStudioWorkId = workId;
+      state.editingEpisodeId = epId;
+      state.orderedPagesDraft = Array.isArray(ep.pages) ? [...ep.pages] : [];
+      render();
+      const formEl = document.getElementById('episodeFormBox');
+      if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function cancelEditEpisode() {
+      state.editingEpisodeId = null;
+      state.orderedPagesDraft = [];
+      render();
+    }
+
+    function renderEpisodesManager(managedWorks) {
+      if (!managedWorks.length) {
+        return `<div class="empty-state">أضف عملاً أولاً من تبويب "إدارة الأعمال" لتتمكن من إضافة حلقات أو فصول.</div>`;
+      }
+
+      const currentId = managedWorks.some(w => w.id === state.selectedStudioWorkId)
+        ? state.selectedStudioWorkId
+        : managedWorks[0].id;
+      state.selectedStudioWorkId = currentId;
+
+      const work = managedWorks.find(w => w.id === currentId);
+      const tInfo = getWorkTypeInfo(work.type);
+      const isVideo = tInfo.mediaMode === 'video';
+      const unitLabel = tInfo.unitLabel || (isVideo ? 'حلقة' : 'فصل');
+      const episodes = Array.isArray(work.episodes) ? work.episodes : [];
+      const editingEp = state.editingEpisodeId
+        ? episodes.find(ep => ep.id === state.editingEpisodeId) || null
+        : null;
+
+      const optionsHtml = managedWorks.map(w =>
+        `<option value="${escapeAttr(w.id)}" ${w.id === currentId ? 'selected' : ''}>${escapeHtml(w.title)} (${escapeHtml(getWorkTypeInfo(w.type).name)})</option>`
+      ).join('');
+
+      const listHtml = episodes.length
+        ? episodes.map(ep => `
+            <div class="ep-item">
+              <div>
+                <strong>#${escapeHtml(ep.order)} - ${escapeHtml(ep.title || `${unitLabel} ${ep.order}`)}</strong>
+                <div class="card-meta">
+                  ${!isVideo ? `${(ep.pages || []).length} صفحة` : (ep.videoUrl ? 'فيديو مرفوع' : 'بدون فيديو')} • ❤️ ${Number(ep.likes || 0)} إعجاب
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn-outline" onclick="startEditEpisode('${escapeAttr(work.id)}', '${escapeAttr(ep.id)}')">تعديل</button>
+                <button class="btn-danger" onclick="removeEpisode('${escapeAttr(work.id)}', '${escapeAttr(ep.id)}')">حذف</button>
+              </div>
+            </div>
+          `).join('')
+        : `<p class="card-meta">لا توجد ${escapeHtml(unitLabel)}ات بعد.</p>`;
+
+      const draftText = state.orderedPagesDraft.join('\n');
+      const defaultOrderVal = editingEp ? Number(editingEp.order || 1) : (episodes.length + 1);
+      const defaultTitleVal = editingEp ? (editingEp.title || '') : '';
+      const defaultVideoVal = editingEp ? (editingEp.videoUrl || '') : '';
+
+      return `
+        <div class="field">
+          <label>اختر العمل</label>
+          <select id="epWorkSelect" onchange="changeStudioWork(this.value)">${optionsHtml}</select>
+        </div>
+
+        <form id="episodeFormBox" class="panel" style="background:var(--surface-2);" onsubmit="addEpisodeToWork(event, '${escapeAttr(work.id)}', ${isVideo})">
+          <h3 style="margin-bottom:12px;">${editingEp ? `تعديل ${escapeHtml(unitLabel)} #${escapeHtml(editingEp.order)}` : `إضافة ${escapeHtml(unitLabel)} جديد`}</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>رقم ال${escapeHtml(unitLabel)}</label>
+              <input type="number" id="epOrder" required value="${escapeAttr(defaultOrderVal)}" min="1" />
+            </div>
+            <div class="field">
+              <label>عنوان ال${escapeHtml(unitLabel)}</label>
+              <input type="text" id="epTitle" value="${escapeAttr(defaultTitleVal)}" placeholder="مثال: ${escapeHtml(unitLabel)} ${defaultOrderVal}" />
+            </div>
+          </div>
+
+          ${!isVideo
+            ? `
+              <div class="field">
+                <label>روابط الصفحات (رابط لكل سطر) أو رفع صور متعددة / صورة صورة بترتيب</label>
+                <textarea id="epPagesText" oninput="handlePagesTextareaInput('epPagesText')" placeholder="/uploads/page1.jpg&#10;/uploads/page2.jpg">${escapeHtml(draftText)}</textarea>
+                <div class="seq-actions">
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <input type="file" id="epPagesFiles" accept="image/*" multiple style="display:none;" onchange="uploadMangaPages(this, 'epPagesText')" />
+                    <button type="button" class="btn-outline" onclick="document.getElementById('epPagesFiles').click()">رفع صور</button>
+                  </div>
+                  <input type="file" id="epSingleOrderedPageFile" accept="image/*" style="display:none;" onchange="uploadSingleOrderedPage(this, 'epPagesText')" />
+                  <button type="button" class="btn-primary" onclick="document.getElementById('epSingleOrderedPageFile').click()">رفع صورة صورة بترتيب</button>
+                  <div id="orderedPagesContainer" style="width:100%;">${renderOrderedPagesList()}</div>
+                </div>
+              </div>
+            `
+            : `
+              <div class="field">
+                <label>رابط الفيديو أو رفع ملف</label>
+                <div class="upload-row">
+                  <input type="text" id="epVideoUrl" value="${escapeAttr(defaultVideoVal)}" placeholder="/uploads/ep1.mp4 أو https://..." />
+                  <input type="file" id="epVideoFile" accept="video/*" style="display:none;" onchange="uploadSingleFile(this, 'epVideoUrl', 'جاري رفع حلقة الفيديو...')" />
+                  <button type="button" class="btn-outline" onclick="document.getElementById('epVideoFile').click()">رفع فيديو</button>
+                </div>
+              </div>
+            `
+          }
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn-primary">${editingEp ? `حفظ تعديلات ال${escapeHtml(unitLabel)}` : `إضافة وحفظ ال${escapeHtml(unitLabel)}`}</button>
+            ${editingEp ? `<button type="button" class="btn-outline" onclick="cancelEditEpisode()">إلغاء التعديل</button>` : ''}
+          </div>
+        </form>
+
+        <h3 style="margin-bottom:10px;">ال${escapeHtml(unitLabel)}ات الحالية</h3>
+        <div class="ep-list">${listHtml}</div>
+      `;
+    }
+
+    function changeStudioWork(workId) {
+      state.selectedStudioWorkId = workId;
+      state.editingEpisodeId = null;
+      state.orderedPagesDraft = [];
+      render();
+    }
+
+    async function addEpisodeToWork(e, workId, isVideo) {
+      e.preventDefault();
+      const work = state.works.find(w => w.id === workId);
+      if (!work || !canManageWork(work)) return;
+
+      const tInfo = getWorkTypeInfo(work.type);
+      const order = Number(document.getElementById('epOrder').value || 1);
+      const title = document.getElementById('epTitle').value.trim();
+      const existingEpisodes = Array.isArray(work.episodes) ? work.episodes : [];
+      const editingTarget = state.editingEpisodeId
+        ? existingEpisodes.find(item => item.id === state.editingEpisodeId)
+        : null;
+
+      let resolvedPages = [];
+      let resolvedVideoUrl = '';
+
+      if (!isVideo) {
+        const rawPages = document.getElementById('epPagesText').value || '';
+        const textPages = rawPages.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        resolvedPages = state.orderedPagesDraft.length ? [...state.orderedPagesDraft] : textPages;
+      } else {
+        resolvedVideoUrl = document.getElementById('epVideoUrl').value.trim();
+        if (!resolvedVideoUrl) {
+          showToast('ارفع ملف الفيديو أو أدخل رابطه أولاً', 'error');
+          return;
+        }
+      }
+
+      let nextEpisodes;
+      if (editingTarget) {
+        const updatedEp = {
+          ...editingTarget,
+          order,
+          title
+        };
+        if (!isVideo) {
+          updatedEp.pages = resolvedPages;
+        } else {
+          updatedEp.videoUrl = resolvedVideoUrl;
+        }
+        nextEpisodes = existingEpisodes.map(item => item.id === editingTarget.id ? updatedEp : item);
+      } else {
+        const newEp = {
+          id: `ep_${Date.now()}_${Math.round(Math.random() * 1e6)}`,
+          order,
+          title,
+          views: 0,
+          likes: 0
+        };
+        if (!isVideo) {
+          newEp.pages = resolvedPages;
+        } else {
+          newEp.videoUrl = resolvedVideoUrl;
+        }
+        nextEpisodes = [...existingEpisodes, newEp];
+      }
+
+      try {
+        const updatedWork = await apiFetch(`/api/works/${encodeURIComponent(workId)}/episodes`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ episodes: nextEpisodes })
+        });
+        const idx = state.works.findIndex(w => w.id === workId);
+        if (idx !== -1) state.works[idx] = updatedWork;
+        const wasEditing = Boolean(editingTarget);
+        state.editingEpisodeId = null;
+        state.orderedPagesDraft = [];
+        render();
+        showToast(
+          wasEditing ? `تم تحديث الـ ${tInfo.unitLabel} بنجاح` : `تم حفظ الـ ${tInfo.unitLabel}`,
+          'success'
+        );
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function removeEpisode(workId, epId) {
+      const work = state.works.find(w => w.id === workId);
+      if (!work || !canManageWork(work)) return;
+      const nextEpisodes = (work.episodes || []).filter(ep => ep.id !== epId);
+
+      try {
+        const updatedWork = await apiFetch(`/api/works/${encodeURIComponent(workId)}/episodes`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ episodes: nextEpisodes })
+        });
+        const idx = state.works.findIndex(w => w.id === workId);
+        if (idx !== -1) state.works[idx] = updatedWork;
+        if (state.editingEpisodeId === epId) {
+          state.editingEpisodeId = null;
+          state.orderedPagesDraft = [];
+        }
+        render();
+        showToast('تم حذف العنصر', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function loadUsersForOwner() {
+      if (!isOwner()) return;
+      try {
+        const data = await apiFetch('/api/owner/users');
+        state.usersList = Array.isArray(data.users) ? data.users : [];
+        if (state.studioTab === 'users' && state.view === 'studio') {
+          render();
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    function renderUsersManager() {
+      const rows = state.usersList.length
+        ? state.usersList.map(u => {
+            const isFixedOwner = u.role === 'owner' || String(u.username || '').toLowerCase() === 'swar';
+            return `
+              <tr>
+                <td><strong>${escapeHtml(u.username)}</strong></td>
+                <td><span class="role-tag ${roleBadgeClass(u.role)}">${roleLabel(u.role)}</span></td>
+                <td>
+                  ${isFixedOwner
+                    ? `<span class="card-meta">حساب الأونر الأساسي</span>`
+                    : `<button class="btn-outline" onclick="openRoleModal('${escapeAttr(u.id)}', '${escapeAttr(u.username)}')">تغيير الرتبة</button>`
+                  }
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="3" class="card-meta">جاري تحميل الحسابات...</td></tr>`;
+
+      return `
+        <h3 style="margin-bottom:12px;">جميع الحسابات المسجلة</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم المستخدم</th>
+                <th>الرتبة الحالية</th>
+                <th>التحكم</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openRoleModal(userId, username) {
+      if (!isOwner()) return;
+      state.roleModalUser = { id: userId, username };
+      document.getElementById('roleTargetLabel').textContent = `اختر رتبة الحساب: ${username}`;
+      document.getElementById('roleModal').classList.add('open');
+    }
+
+    function closeRoleModal() {
+      state.roleModalUser = null;
+      document.getElementById('roleModal').classList.remove('open');
+    }
+
+    async function applyUserRole(role) {
+      if (!isOwner() || !state.roleModalUser) return;
+      const targetId = state.roleModalUser.id;
+      try {
+        const res = await apiFetch(`/api/owner/users/${encodeURIComponent(targetId)}/role`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ role })
+        });
+        state.usersList = state.usersList.map(u => u.id === targetId ? res.user : u);
+        closeRoleModal();
+        render();
+        showToast(`تم تعيين رتبة "${res.user.username}" إلى: ${roleLabel(role)}`, 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    function renderSettingsManager() {
+      return `
+        <form onsubmit="saveSiteSettings(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label>اسم الموقع</label>
+              <input type="text" id="setSiteName" value="${escapeAttr(state.settings.siteName || '')}" />
+            </div>
+            <div class="field">
+              <label>عدد الزوار</label>
+              <input type="number" id="setVisitors" min="0" value="${Number(state.settings.visitors || 0)}" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>رابط دعوة سيرفر الدسكورد</label>
+            <input type="text" id="setDiscordInviteUrl" value="${escapeAttr(state.settings.discordInviteUrl ?? DEFAULT_DISCORD_INVITE)}" placeholder="https://discord.gg/..." />
+          </div>
+
+          <div class="field">
+            <label>رابط الشعار (Logo)</label>
+            <div class="upload-row">
+              <input type="text" id="setLogoUrl" value="${escapeAttr(state.settings.logoUrl || '')}" />
+              <input type="file" id="setLogoFile" accept="image/*" style="display:none;" onchange="uploadSingleFile(this, 'setLogoUrl', 'جاري رفع الشعار...')" />
+              <button type="button" class="btn-outline" onclick="document.getElementById('setLogoFile').click()">رفع شعار</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>رابط البنر الرئيسي (Banner)</label>
+            <div class="upload-row">
+              <input type="text" id="setBannerUrl" value="${escapeAttr(state.settings.bannerUrl || '')}" />
+              <input type="file" id="setBannerFile" accept="image/*" style="display:none;" onchange="uploadSingleFile(this, 'setBannerUrl', 'جاري رفع البنر...')" />
+              <button type="button" class="btn-outline" onclick="document.getElementById('setBannerFile').click()">رفع بنر</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">حفظ إعدادات الموقع</button>
+        </form>
+      `;
+    }
+
+    async function saveSiteSettings(e) {
+      e.preventDefault();
+      if (!isOwner()) return;
+      try {
+        const updated = await apiFetch('/api/settings', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            settings: {
+              siteName: document.getElementById('setSiteName').value.trim(),
+              visitors: Number(document.getElementById('setVisitors').value || 0),
+              discordInviteUrl: document.getElementById('setDiscordInviteUrl').value.trim(),
+              logoUrl: document.getElementById('setLogoUrl').value.trim(),
+              bannerUrl: document.getElementById('setBannerUrl').value.trim()
+            }
+          })
+        });
+        state.settings = { ...state.settings, ...updated };
+        render();
+        showToast('تم حفظ إعدادات الموقع', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function uploadSingleFile(fileInput, targetInputId, progressLabel = 'جاري رفع الملف...') {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      try {
+        const data = await uploadFormDataWithProgress('/api/upload', fd, progressLabel, file.size);
+        document.getElementById(targetInputId).value = data.url;
+        showToast('تم رفع الملف بنجاح', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        fileInput.value = '';
+      }
+    }
+
+    async function uploadSingleOrderedPage(fileInput, targetTextareaId) {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      try {
+        const nextNum = state.orderedPagesDraft.length + 1;
+        const data = await uploadFormDataWithProgress('/api/upload', fd, `جاري رفع الصورة #${nextNum}...`, file.size);
+        const textarea = document.getElementById(targetTextareaId);
+        const existingLines = textarea
+          ? textarea.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+          : [];
+        const baseList = state.orderedPagesDraft.length ? [...state.orderedPagesDraft] : existingLines;
+        baseList.push(data.url);
+        state.orderedPagesDraft = baseList;
+        syncPagesTextareaFromDraft(targetTextareaId);
+        const container = document.getElementById('orderedPagesContainer');
+        if (container) container.innerHTML = renderOrderedPagesList();
+        showToast(`تمت إضافة الصورة #${state.orderedPagesDraft.length} بالترتيب`, 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        fileInput.value = '';
+      }
+    }
+
+    async function uploadMangaPages(fileInput, targetTextareaId) {
+      const files = Array.from(fileInput.files || []);
+      if (!files.length) return;
+      const fd = new FormData();
+      let totalSize = 0;
+      files.forEach(f => {
+        totalSize += f.size || 0;
+        fd.append('files', f);
+      });
+      try {
+        const data = await uploadFormDataWithProgress('/api/upload-multiple', fd, `جاري رفع ${files.length} صورة...`, totalSize);
+        const textarea = document.getElementById(targetTextareaId);
+        const existingLines = textarea
+          ? textarea.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+          : [];
+        const baseList = state.orderedPagesDraft.length ? [...state.orderedPagesDraft] : existingLines;
+        state.orderedPagesDraft = [...baseList, ...(data.urls || [])];
+        syncPagesTextareaFromDraft(targetTextareaId);
+        const container = document.getElementById('orderedPagesContainer');
+        if (container) container.innerHTML = renderOrderedPagesList();
+        showToast(`تم رفع ${data.urls.length} صفحة`, 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        fileInput.value = '';
+      }
+    }
+
+    (async function init() {
+      try {
+        await loadStateFromServer();
+        await recordVisitOnce();
+        renderHeader();
+        const params = new URLSearchParams(window.location.search);
+        const workParam = params.get('work');
+        if (workParam && state.works.some(w => w.id === workParam)) {
+          openWorkDetail(workParam);
+        } else {
+          render();
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>
